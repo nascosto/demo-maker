@@ -277,7 +277,8 @@ for (let i = 0; i < 50; i++) {
 		writeFileSync(lock, `${hostname()} ${process.pid} held`);
 		const freer = spawn(
 			process.execPath,
-			['-e', `setTimeout(() => require('fs').rmSync(${JSON.stringify(lock)}), 300)`],
+			// The path goes as an argument, not into the code.
+			['-e', "setTimeout(() => require('fs').rmSync(process.argv[1]), 300)", lock],
 			{ stdio: 'ignore' }
 		);
 		const started = Date.now();
