@@ -55,6 +55,18 @@ const dataOf = (html: string) =>
 	};
 
 describe('demo CLI', () => {
+	it.each([
+		[['gallery', 'before', '--out', 'gallery.html'], 'gallery takes <before dir> <after dir>'],
+		[['shot', 'https://example.com'], '--out is required'],
+		[['review', 'demo', '--base', 'url'], 'review takes no --base'],
+		...['before', ':after', 'before:'].map(value => [
+			['review', 'demo', '--gallery', value],
+			`--gallery is <before dir>:<after dir>, not ${value}`,
+		]),
+	] as [string[], string][])('rejects invalid arguments %j', async (args, message) => {
+		await expect(main(args)).rejects.toThrow(message);
+	});
+
 	it('records a demo, writes its report through review, then rebuilds it', async () => {
 		const dir = tempDir('demo-cli-');
 		const script = path.join(dir, 'demo.ts');
