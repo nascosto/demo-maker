@@ -21,7 +21,7 @@
 	"engines": {
 		"node": ">=26"
 	},
-	"packageManager": "pnpm@12.23.0",
+	"packageManager": "pnpm@12.26.0",
 	"files": [
 		"dist",
 		"skills",
@@ -114,12 +114,12 @@
 		"coverage": "node --disable-warning=ExperimentalWarning scripts/coverage.mjs"
 	},
 	"dependencies": {
-		"playwright": "^1.65.1"
+		"playwright": "^1.65.2"
 	},
 	"devDependencies": {
 		"@arethetypeswrong/cli": "^0.18.5",
 		"@tanstack/intent": "^0.5.6",
-		"@types/node": "^26.6.10",
+		"@types/node": "^26.6.11",
 		"@vitest/coverage-v8": "5.1.1",
 		"ast-v8-to-istanbul": "1.0.8",
 		"fast-check": "^4.11.0",
